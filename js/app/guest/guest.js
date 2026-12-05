@@ -307,10 +307,16 @@ export const guest = (() => {
         }
 
         // wait until welcome screen is show.
-        await util.changeOpacity(document.getElementById('welcome'), true);
+        const welcomeEl = document.getElementById('welcome');
+        if (welcomeEl && welcomeEl.style.opacity !== '1') {
+            await util.changeOpacity(welcomeEl, true);
+        }
 
-        // remove loading screen and show welcome screen.
-        await util.changeOpacity(document.getElementById('loading'), false).then((el) => el.remove());
+        // remove loading screen if present.
+        const loadingEl = document.getElementById('loading');
+        if (loadingEl) {
+            await util.changeOpacity(loadingEl, false).then((el) => el.remove());
+        }
     };
 
     /**
@@ -321,6 +327,7 @@ export const guest = (() => {
         offline.init();
         comment.init();
         progress.init();
+        showGuestName();
 
         config = storage('config');
         information = storage('information');
