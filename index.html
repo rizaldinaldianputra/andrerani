@@ -86,7 +86,7 @@
 
 <!-- <html lang="id" data-bs-theme="auto"> ['auto', 'dark', 'light'] -->
 
-<body data-audio="./assets/music/pure-love-304010.mp3" data-confetti="true" data-time="2026-12-26 10:00:00">
+<body data-audio="./assets/music/musik.mp3" data-confetti="true" data-time="2026-12-26 10:00:00">
 
     <!-- Root Invitation -->
     <div class="row m-0 p-0 opacity-0" id="root">
@@ -649,6 +649,31 @@
             };
             tick();
             setInterval(tick, 1000);
+        })();
+    </script>
+    <script>
+        (function () {
+            var audioSrc = document.body.getAttribute('data-audio');
+            if (audioSrc) {
+                var bgMusic = new Audio(audioSrc);
+                bgMusic.loop = true;
+                var tryPlay = function () {
+                    bgMusic.play().catch(function () {
+                        var resume = function () {
+                            bgMusic.play().catch(function () {});
+                            document.removeEventListener('click', resume);
+                            document.removeEventListener('touchstart', resume);
+                        };
+                        document.addEventListener('click', resume, { once: true });
+                        document.addEventListener('touchstart', resume, { once: true });
+                    });
+                };
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', tryPlay);
+                } else {
+                    tryPlay();
+                }
+            }
         })();
     </script>
 </body>
